@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灘や最難関専門オンライン家庭教師 | 石川香織 国語専門指導</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-blue: #3b82f6;
+            --accent-orange: #f97316;
+            --accent-green: #10b981;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-cream: #fafaf9;
+            --bg-white: #ffffff;
+        }
+
+```
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Noto Sans JP', sans-serif;
+        color: var(--text-dark);
+        line-height: 1.8;
+        background-color: var(--bg-cream);
+        overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+        position: relative;
+        height: 100vh;
+        min-height: 700px;
+        background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: 
+            repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px),
+            repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px);
+        opacity: 0.5;
+        animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(20px, 20px); }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 2rem;
+        max-width: 900px;
+        animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .hero-title {
+        font-family: 'Noto Serif JP', serif;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 700;
+        color: var(--bg-white);
+        margin-bottom: 1.5rem;
+        letter-spacing: 0.05em;
+        line-height: 1.4;
+    }
+
+    .hero-subtitle {
+        font-size: clamp(1rem, 2vw, 1.3rem);
+        color: rgba(255,255,255,0.9);
+        margin-bottom: 3rem;
+        font-weight: 300;
+        letter-spacing: 0.1em;
+    }
+
+    .accent-line {
+        display: inline-block;
+        color: var(--accent-orange);
+        border-bottom: 3px solid var(--accent-orange);
+        padding-bottom: 4px;
+    }
+
+    .cta-button {
+        display: inline-block;
+        padding: 1.2rem 3rem;
+        background: linear-gradient(135deg, var(--accent-orange) 0%, #ea580c 100%);
+        color: white;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(249,115,22,0.3);
+        animation: fadeInUp 1s ease-out 0.3s backwards;
+    }
+
+    .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(249,115,22,0.4);
+    }
+
+    /* Navigation */
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(30, 58, 138, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        padding: 1rem 2rem;
+        transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+        box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    }
+
+    .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-family: 'Noto Serif JP', serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--bg-white);
+        letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+    }
+
+    .nav-links a {
+        color: rgba(255,255,255,0.9);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+        position: relative;
+        font-size: 0.95rem;
+    }
+
+    .nav-links a::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--accent-orange);
+        transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+        width: 100%;
+    }
+
+    /* Section Styling */
+    .section {
+        padding: 6rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .section-title {
+        font-family: 'Noto Serif JP', serif;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 1rem;
+        color: var(--primary-blue);
+        position: relative;
+    }
+
+    .section-subtitle {
+        text-align: center;
+        color: var(--text-light);
+        font-size: 1.1rem;
+        margin-bottom: 4rem;
+        font-weight: 300;
+    }
+
+    /* Profile Section */
+    .profile-section {
+        background: var(--bg-white);
+    }
+
+    .profile-container {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 3rem;
+        align-items: center;
+        margin-top: 3rem;
+    }
+
+    .profile-image {
+        width: 100%;
+        max-width: 300px;
+        height: 300px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--secondary-blue) 0%, var(--primary-blue) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 6rem;
+        color: white;
+        margin: 0 auto;
+    }
+
+    .profile-content h3 {
+        font-family: 'Noto Serif JP', serif;
+        font-size: 1.8rem;
+        color: var(--primary-blue);
+        margin-bottom: 1rem;
+    }
+
+    .profile-content .credentials {
+        background: var(--bg-cream);
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+    }
+
+    .profile-content .credentials h4 {
+        color: var(--accent-orange);
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+    }
+
+    .profile-content p {
+        color: var(--text-light);
+        line-height: 1.9;
+        margin-bottom: 1rem;
+    }
+
+    /* Features Grid */
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2.5rem;
+        margin-top: 3rem;
+    }
+
+    .feature-card {
+        background: var(--bg-white);
+        padding: 2.5rem;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-orange), var(--secondary-blue));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    }
+
+    .feature-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .feature-number {
+        font-family: 'Noto Serif JP', serif;
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--accent-orange);
+        opacity: 0.2;
+        position: absolute;
+        top: 1rem;
+        right: 1.5rem;
+    }
+
+    .feature-title {
+        font-family: 'Noto Serif JP', serif;
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: var(--primary-blue);
+    }
+
+    .feature-description {
+        color: var(--text-light);
+        line-height: 1.8;
+    }
+
+    /* Video Section */
+    .video-section {
+        background: var(--bg-white);
+    }
+
+    .video-container {
+        max-width: 800px;
+        margin: 3rem auto 0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+
+    .video-wrapper {
+        position: relative;
+        padding-bottom: 56.25%;
+        height: 0;
+        overflow: hidden;
+    }
+
+    .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    /* Testimonials Section */
+    .testimonials-section {
+        background: var(--bg-cream);
+    }
+
+    .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+
+    .testimonial-card {
+        background: var(--bg-white);
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        position: relative;
+    }
+
+    .testimonial-quote {
+        font-size: 3rem;
+        color: var(--accent-orange);
+        opacity: 0.2;
+        position: absolute;
+        top: 1rem;
+        left: 1.5rem;
+    }
+
+    .testimonial-content {
+        margin-top: 2rem;
+        color: var(--text-light);
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+    }
+
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .testimonial-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--secondary-blue), var(--primary-blue));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+    }
+
+    .testimonial-info h4 {
+        color: var(--primary-blue);
+        font-size: 1rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .testimonial-info p {
+        color: var(--text-light);
+        font-size: 0.9rem;
+    }
+
+    .rating {
+        color: var(--accent-orange);
+        margin-top: 1rem;
+    }
+
+    /* Pricing Section */
+    .pricing-section {
+        background: var(--bg-white);
+    }
+
+    .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .pricing-card {
+        background: var(--bg-cream);
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 2.5rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .pricing-card.featured {
+        background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+        color: white;
+        border-color: var(--secondary-blue);
+        transform: scale(1.05);
+    }
+
+    .pricing-card.featured .pricing-title,
+    .pricing-card.featured .pricing-price,
+    .pricing-card.featured .pricing-features li {
+        color: white;
+    }
+
+    .pricing-badge {
+        position: absolute;
+        top: -15px;
+        right: 20px;
+        background: var(--accent-orange);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+    }
+
+    .pricing-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    }
+
+    .pricing-title {
+        font-family: 'Noto Serif JP', serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-blue);
+        margin-bottom: 1rem;
+    }
+
+    .pricing-price {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--accent-orange);
+        margin-bottom: 0.5rem;
+    }
+
+    .pricing-card.featured .pricing-price {
+        color: var(--accent-orange);
+    }
+
+    .pricing-unit {
+        font-size: 1rem;
+        color: var(--text-light);
+        margin-bottom: 2rem;
+    }
+
+    .pricing-features {
+        list-style: none;
+        margin-bottom: 2rem;
+        text-align: left;
+    }
+
+    .pricing-features li {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(0,0,0,0.1);
+        color: var(--text-light);
+    }
+
+    .pricing-card.featured .pricing-features li {
+        border-bottom-color: rgba(255,255,255,0.2);
+    }
+
+    .pricing-features li:before {
+        content: '✓';
+        color: var(--accent-green);
+        font-weight: 700;
+        margin-right: 0.5rem;
+    }
+
+    .pricing-button {
+        display: inline-block;
+        padding: 1rem 2rem;
+        background: var(--accent-orange);
+        color: white;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 700;
+        transition: all 0.3s ease;
+    }
+
+    .pricing-card.featured .pricing-button {
+        background: white;
+        color: var(--primary-blue);
+    }
+
+    .pricing-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(249,115,22,0.4);
+    }
+
+    /* FAQ Section */
+    .faq-section {
+        background: var(--bg-cream);
+    }
+
+    .faq-container {
+        max-width: 800px;
+        margin: 3rem auto 0;
+    }
+
+    .faq-item {
+        background: var(--bg-white);
+        margin-bottom: 1rem;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .faq-question {
+        padding: 1.5rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        color: var(--primary-blue);
+        transition: background 0.3s ease;
+    }
+
+    .faq-question:hover {
+        background: var(--bg-cream);
+    }
+
+    .faq-icon {
+        font-size: 1.5rem;
+        transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-icon {
+        transform: rotate(45deg);
+    }
+
+    .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        padding: 0 1.5rem;
+    }
+
+    .faq-item.active .faq-answer {
+        max-height: 500px;
+        padding: 0 1.5rem 1.5rem;
+    }
+
+    .faq-answer p {
+        color: var(--text-light);
+        line-height: 1.8;
+    }
+
+    /* Booking Section */
+    .booking-section {
+        background: var(--bg-white);
+    }
+
+    .booking-container {
+        max-width: 900px;
+        margin: 3rem auto 0;
+        background: var(--bg-cream);
+        padding: 3rem;
+        border-radius: 12px;
+    }
+
+    .calendar-container {
+        background: white;
+        padding: 2rem;
+        border-radius: 8px;
+        margin-bottom: 2rem;
+    }
+
+    .calendar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .calendar-header h3 {
+        font-family: 'Noto Serif JP', serif;
+        color: var(--primary-blue);
+        font-size: 1.5rem;
+    }
+
+    .calendar-nav {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .calendar-nav button {
+        padding: 0.5rem 1rem;
+        background: var(--secondary-blue);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .calendar-nav button:hover {
+        background: var(--primary-blue);
+    }
+
+    .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 0.5rem;
+    }
+
+    .calendar-day-header {
+        text-align: center;
+        font-weight: 600;
+        padding: 0.5rem;
+        color: var(--text-light);
+        font-size: 0.9rem;
+    }
+
+    .calendar-day {
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 0.95rem;
+    }
+
+    .calendar-day:hover {
+        background: var(--bg-cream);
+        border-color: var(--secondary-blue);
+    }
+
+    .calendar-day.available {
+        background: #ecfdf5;
+        border-color: var(--accent-green);
+    }
+
+    .calendar-day.available:hover {
+        background: var(--accent-green);
+        color: white;
+    }
+
+    .calendar-day.selected {
+        background: var(--secondary-blue);
+        color: white;
+        border-color: var(--secondary-blue);
+    }
+
+    .calendar-day.disabled {
+        color: #d1d5db;
+        cursor: not-allowed;
+    }
+
+    .time-slots {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .time-slot {
+        padding: 1rem;
+        background: white;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-weight: 500;
+    }
+
+    .time-slot:hover {
+        border-color: var(--secondary-blue);
+        background: var(--bg-cream);
+    }
+
+    .time-slot.selected {
+        background: var(--secondary-blue);
+        color: white;
+        border-color: var(--secondary-blue);
+    }
+
+    /* Contact Section */
+    .contact-section {
+        background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+        color: var(--bg-white);
+        text-align: center;
+        padding: 6rem 2rem;
+    }
+
+    .contact-form {
+        max-width: 600px;
+        margin: 3rem auto 0;
+        display: grid;
+        gap: 1.5rem;
+    }
+
+    .form-group {
+        text-align: left;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+
+    .form-input,
+    .form-textarea {
+        width: 100%;
+        padding: 1rem;
+        border: 1px solid rgba(255,255,255,0.2);
+        background: rgba(255,255,255,0.1);
+        color: var(--bg-white);
+        border-radius: 8px;
+        font-family: 'Noto Sans JP', sans-serif;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+        outline: none;
+        border-color: var(--accent-orange);
+        background: rgba(255,255,255,0.15);
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+        color: rgba(255,255,255,0.5);
+    }
+
+    .form-textarea {
+        resize: vertical;
+        min-height: 150px;
+    }
+
+    .submit-button {
+        padding: 1.2rem 3rem;
+        background: var(--accent-orange);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 1rem;
+    }
+
+    .submit-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(249,115,22,0.4);
+    }
+
+    /* Chat Widget */
+    .chat-widget {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 999;
+    }
+
+    .chat-button {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent-orange), #ea580c);
+        color: white;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 5px 20px rgba(249,115,22,0.4);
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .chat-button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 8px 30px rgba(249,115,22,0.6);
+    }
+
+    .chat-window {
+        position: absolute;
+        bottom: 80px;
+        right: 0;
+        width: 350px;
+        height: 500px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .chat-window.active {
+        display: flex;
+    }
+
+    .chat-header {
+        background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+        color: white;
+        padding: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .chat-header h3 {
+        font-size: 1.1rem;
+    }
+
+    .chat-close {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    .chat-messages {
+        flex: 1;
+        padding: 1rem;
+        overflow-y: auto;
+        background: var(--bg-cream);
+    }
+
+    .chat-message {
+        margin-bottom: 1rem;
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .chat-message.bot {
+        flex-direction: row;
+    }
+
+    .chat-message.user {
+        flex-direction: row-reverse;
+    }
+
+    .chat-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: var(--secondary-blue);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+    }
+
+    .chat-message.user .chat-avatar {
+        background: var(--accent-orange);
+    }
+
+    .chat-bubble {
+        background: white;
+        padding: 0.75rem 1rem;
+        border-radius: 12px;
+        max-width: 70%;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .chat-message.user .chat-bubble {
+        background: var(--secondary-blue);
+        color: white;
+    }
+
+    .chat-input-container {
+        padding: 1rem;
+        background: white;
+        border-top: 1px solid #e5e7eb;
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .chat-input {
+        flex: 1;
+        padding: 0.75rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 20px;
+        font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    .chat-send {
+        padding: 0.75rem 1.5rem;
+        background: var(--accent-orange);
+        color: white;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+        background: var(--primary-blue);
+        color: rgba(255,255,255,0.7);
+        text-align: center;
+        padding: 2rem;
+        font-size: 0.9rem;
+    }
+
+    /* Scroll Animation */
+    .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .nav-links {
+            display: none;
+        }
+
+        .hero {
+            height: auto;
+            min-height: 600px;
+            padding: 4rem 1rem;
+        }
+
+        .section {
+            padding: 4rem 1.5rem;
+        }
+
+        .features-grid,
+        .testimonials-grid,
+        .pricing-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .profile-container {
+            grid-template-columns: 1fr;
+        }
+
+        .pricing-card.featured {
+            transform: scale(1);
+        }
+
+        .chat-window {
+            width: calc(100vw - 2rem);
+            right: 1rem;
+        }
+
+        .calendar-grid {
+            gap: 0.25rem;
+        }
+
+        .calendar-day {
+            font-size: 0.85rem;
+        }
+
+        .booking-container {
+            padding: 1.5rem;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">最難関オンライン塾</div>
+            <ul class="nav-links">
+                <li><a href="#profile">講師紹介</a></li>
+                <li><a href="#features">特徴</a></li>
+                <li><a href="#video">動画</a></li>
+                <li><a href="#testimonials">生徒の声</a></li>
+                <li><a href="#pricing">料金</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#booking">予約</a></li>
+                <li><a href="#contact">お問合せ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+```
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">
+            <span class="accent-line">灘や最難関校合格</span>への<br>
+            最短ルートを提供します
+        </h1>
+        <p class="hero-subtitle">
+            元大手中学受験塾講師による国語専門オンライン指導<br>
+            5年間の実績でお子様の夢を実現
+        </p>
+        <a href="#contact" class="cta-button">無料体験授業を申し込む</a>
+    </div>
+</section>
+
+<!-- Profile Section -->
+<section class="profile-section section" id="profile">
+    <h2 class="section-title">講師プロフィール</h2>
+    <p class="section-subtitle">国語専門のプロ講師が直接指導</p>
+    
+    <div class="profile-container fade-in">
+        <div class="profile-image">👩‍🏫</div>
+        <div class="profile-content">
+            <h3>石川 香織</h3>
+            <div class="credentials">
+                <h4>【経歴】</h4>
+                <p>
+                    ✓ 元大手中学受験塾講師（5年間）<br>
+                    ✓ 国語科最難関クラス担当<br>
+                    ✓ 灘中・開成・筑駒など多数合格実績<br>
+                    ✓ オンライン指導歴3年<br>
+                    ✓ 国語専門指導のスペシャリスト
+                </p>
+            </div>
+            <p>
+                大手中学受験塾で5年間、国語科の最難関クラスを担当してまいりました。特に論理的読解力の養成と記述問題対策に定評があり、多くの生徒様を難関校合格へと導いてきました。
+            </p>
+            <p>
+                「読む力」は全ての科目の土台です。文章の構造を見抜く力、筆者の主張を正確に捉える力、そして自分の考えを的確に表現する力を、一人ひとりのレベルに合わせて丁寧に指導いたします。オンラインならではの双方向授業で、深い理解と確かな実力を育てます。
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="section" id="features">
+    <h2 class="section-title">選ばれる3つの理由</h2>
+    <p class="section-subtitle">国語専門指導による、確実な成績向上</p>
+    
+    <div class="features-grid">
+        <div class="feature-card fade-in">
+            <span class="feature-number">01</span>
+            <h3 class="feature-title">国語専門プロ講師</h3>
+            <p class="feature-description">
+                大手中学受験塾で5年間、国語科最難関クラスを担当した実績。論理的読解力と記述力を徹底的に鍛え、灘中をはじめとする最難関校の国語で高得点を取る力を身につけます。
+            </p>
+        </div>
+        
+        <div class="feature-card fade-in">
+            <span class="feature-number">02</span>
+            <h3 class="feature-title">完全個別オンライン指導</h3>
+            <p class="feature-description">
+                マンツーマンのオンライン授業で、お子様のペースに合わせた指導を実現。文章の読み方、解答の作り方を対話形式で丁寧に指導し、国語力を根本から鍛え上げます。
+            </p>
+        </div>
+        
+        <div class="feature-card fade-in">
+            <span class="feature-number">03</span>
+            <h3 class="feature-title">記述添削無制限</h3>
+            <p class="feature-description">
+                授業外でも記述問題の添削を無制限で対応。一問一問丁寧に添削し、どこをどう改善すれば良いか具体的にフィードバック。確実に記述力を向上させます。
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Video Section -->
+<section class="video-section section" id="video">
+    <h2 class="section-title">指導風景</h2>
+    <p class="section-subtitle">実際の授業の様子をご覧ください</p>
+    
+    <div class="video-container fade-in">
+        <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+    <p style="text-align: center; margin-top: 1.5rem; color: var(--text-light);">
+        ※実際の国語指導の様子です。文章読解から記述添削まで、丁寧な指導をご確認ください。
+    </p>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section section" id="testimonials">
+    <h2 class="section-title">生徒・保護者様の声</h2>
+    <p class="section-subtitle">実際に指導を受けた方々の感想</p>
+    
+    <div class="testimonials-grid">
+        <div class="testimonial-card fade-in">
+            <div class="testimonial-quote">"</div>
+            <div class="testimonial-content">
+                国語が苦手でしたが、石川先生の授業を受けてから偏差値が12も上がりました！文章の読み方のコツを教えてもらい、記述問題も自信を持って書けるようになりました。
+            </div>
+            <div class="rating">★★★★★</div>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">K</div>
+                <div class="testimonial-info">
+                    <h4>K.Tさん</h4>
+                    <p>灘中学合格（2024年）</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card fade-in">
+            <div class="testimonial-quote">"</div>
+            <div class="testimonial-content">
+                記述問題の添削がとても丁寧で、どこをどう直せば良いか明確に教えてくださいました。オンラインでも対面以上の質の高い指導を受けられて本当に感謝しています。
+            </div>
+            <div class="rating">★★★★★</div>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">M</div>
+                <div class="testimonial-info">
+                    <h4>M.Sさんの保護者様</h4>
+                    <p>開成中学合格（2023年）</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card fade-in">
+            <div class="testimonial-quote">"</div>
+            <div class="testimonial-content">
+                国語が足を引っ張っていましたが、石川先生のおかげで得点源になりました。文章を論理的に読む力が身につき、他の教科の成績も上がりました。
+            </div>
+            <div class="rating">★★★★★</div>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">Y</div>
+                <div class="testimonial-info">
+                    <h4>Y.Hさんの保護者様</h4>
+                    <p>筑波大附属駒場中合格（2024年）</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="pricing-section section" id="pricing">
+    <h2 class="section-title">料金プラン</h2>
+    <p class="section-subtitle">明確な料金体系で安心</p>
+    
+    <div class="pricing-grid">
+        <div class="pricing-card fade-in">
+            <h3 class="pricing-title">ライトプラン</h3>
+            <div class="pricing-price">¥8,000</div>
+            <div class="pricing-unit">/ 1コマ（90分）</div>
+            <ul class="pricing-features">
+                <li>週1回の個別指導</li>
+                <li>オンライン授業</li>
+                <li>学習計画作成</li>
+                <li>月次レポート</li>
+                <li>記述添削（月5回）</li>
+            </ul>
+            <a href="#contact" class="pricing-button">お問い合わせ</a>
+        </div>
+
+        <div class="pricing-card featured fade-in">
+            <div class="pricing-badge">人気No.1</div>
+            <h3 class="pricing-title">スタンダードプラン</h3>
+            <div class="pricing-price">¥15,000</div>
+            <div class="pricing-unit">/ 1コマ（90分）× 週2回</div>
+            <ul class="pricing-features">
+                <li>週2回の個別指導</li>
+                <li>オンライン授業</li>
+                <li>詳細な学習計画</li>
+                <li>週次進捗確認</li>
+                <li>質問し放題（LINE）</li>
+                <li>記述添削無制限</li>
+                <li>過去問添削サポート</li>
+            </ul>
+            <a href="#contact" class="pricing-button">お問い合わせ</a>
+        </div>
+
+        <div class="pricing-card fade-in">
+            <h3 class="pricing-title">プレミアムプラン</h3>
+            <div class="pricing-price">¥22,000</div>
+            <div class="pricing-unit">/ 1コマ（90分）× 週3回</div>
+            <ul class="pricing-features">
+                <li>週3回の個別指導</li>
+                <li>オンライン授業</li>
+                <li>完全オーダーメイド</li>
+                <li>毎日の学習管理</li>
+                <li>24時間質問対応</li>
+                <li>記述添削無制限</li>
+                <li>保護者面談（月2回）</li>
+            </ul>
+            <a href="#contact" class="pricing-button">お問い合わせ</a>
+        </div>
+    </div>
+    <p style="text-align: center; margin-top: 2rem; color: var(--text-light);">
+        ※表示価格は税込です。初回は無料体験授業（60分）をご利用いただけます。
+    </p>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section section" id="faq">
+    <h2 class="section-title">よくあるご質問</h2>
+    <p class="section-subtitle">お気軽にお問い合わせください</p>
+    
+    <div class="faq-container">
+        <div class="faq-item fade-in">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>オンライン授業の受講に必要なものは何ですか？</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>パソコンまたはタブレット、インターネット環境、Webカメラ、マイク（内蔵でも可）が必要です。Zoomを使用しますので、事前にインストールをお願いいたします。初回授業前に接続テストを行いますのでご安心ください。</p>
+            </div>
+        </div>
+
+        <div class="faq-item fade-in">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>無料体験授業はどのような内容ですか？</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>60分の体験授業で、現在の国語力診断と学習相談を行います。実際に文章読解の指導を体験していただき、お子様の得意・苦手分野を把握した上で、今後の学習計画についてご提案いたします。保護者様もご同席いただけます。</p>
+            </div>
+        </div>
+
+        <div class="faq-item fade-in">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>授業の振替は可能ですか？</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>授業開始の24時間前までにご連絡いただければ、振替が可能です。月内での振替をお願いしております。急な体調不良等の場合は個別にご相談ください。</p>
+            </div>
+        </div>
+
+        <div class="faq-item fade-in">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>教材は何を使用しますか？</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>お子様が現在使用されている塾の教材や市販教材を中心に使用します。必要に応じてオリジナルプリントや過去問もご提供いたします。教材費は別途かかりません。</p>
+            </div>
+        </div>
+
+        <div class="faq-item fade-in">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>記述問題の添削はどのように行われますか？</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>授業内での添削に加え、授業外でもLINEやメールで記述問題を送っていただければ、24時間以内に詳細な添削を返却いたします。スタンダードプラン以上は添削回数無制限です。</p>
+            </div>
+        </div>
+
+        <div class="faq-item fade-in">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>どの地域からでも受講できますか？</span>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>はい、オンライン授業ですので日本全国どこからでも受講可能です。海外在住の方もご利用いただいております。時差がある場合は授業時間を調整いたします。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Booking Section -->
+<section class="booking-section section" id="booking">
+    <h2 class="section-title">授業予約</h2>
+    <p class="section-subtitle">ご希望の日時を選択してください</p>
+    
+    <div class="booking-container fade-in">
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <h3 id="currentMonth">2026年2月</h3>
+                <div class="calendar-nav">
+                    <button onclick="previousMonth()">◀ 前月</button>
+                    <button onclick="nextMonth()">次月 ▶</button>
+                </div>
+            </div>
+            <div class="calendar-grid" id="calendar">
+                <!-- Calendar will be generated by JavaScript -->
+            </div>
+        </div>
+
+        <div id="timeSlots" style="display: none;">
+            <h4 style="margin-bottom: 1rem; color: var(--primary-blue);">空き時間を選択</h4>
+            <div class="time-slots">
+                <div class="time-slot" onclick="selectTime(this)">9:00 - 10:30</div>
+                <div class="time-slot" onclick="selectTime(this)">10:45 - 12:15</div>
+                <div class="time-slot" onclick="selectTime(this)">13:00 - 14:30</div>
+                <div class="time-slot" onclick="selectTime(this)">14:45 - 16:15</div>
+                <div class="time-slot" onclick="selectTime(this)">16:30 - 18:00</div>
+                <div class="time-slot" onclick="selectTime(this)">18:15 - 19:45</div>
+                <div class="time-slot" onclick="selectTime(this)">20:00 - 21:30</div>
+            </div>
+            <button class="submit-button" style="margin-top: 2rem; width: 100%;" onclick="confirmBooking()">この日時で予約する</button>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+    <h2 class="section-title" style="color: var(--bg-white);">お問い合わせ</h2>
+    <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">
+        無料体験授業のお申し込み、ご質問はこちらから
+    </p>
+    
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+            <label class="form-label">お名前 *</label>
+            <input type="text" class="form-input" placeholder="山田 太郎" required>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">メールアドレス *</label>
+            <input type="email" class="form-input" placeholder="example@email.com" required>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">電話番号</label>
+            <input type="tel" class="form-input" placeholder="090-1234-5678">
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">お子様の学年 *</label>
+            <input type="text" class="form-input" placeholder="小学5年生" required>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">志望校</label>
+            <input type="text" class="form-input" placeholder="灘中学校">
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">お問い合わせ内容 *</label>
+            <textarea class="form-textarea" placeholder="無料体験授業を希望します。国語の記述問題が苦手なので重点的に指導していただきたいです。" required></textarea>
+        </div>
+        
+        <button type="submit" class="submit-button">送信する</button>
+    </form>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2026 灘や最難関専門オンライン家庭教師 石川香織. All rights reserved.</p>
+</footer>
+
+<!-- Chat Widget -->
+<div class="chat-widget">
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <h3>💬 お気軽にご相談ください</h3>
+            <button class="chat-close" onclick="toggleChat()">×</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-message bot">
+                <div class="chat-avatar">👩‍🏫</div>
+                <div class="chat-bubble">
+                    こんにちは！石川です。国語の学習や受験についてのご質問がございましたら、お気軽にお声がけください。無料体験授業のお申し込みも承っております！
+                </div>
+            </div>
+        </div>
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="メッセージを入力..." onkeypress="handleChatKeypress(event)">
+            <button class="chat-send" onclick="sendMessage()">送信</button>
+        </div>
+    </div>
+    <button class="chat-button" onclick="toggleChat()">💬</button>
+</div>
+
+<script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // Scroll animation
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(element => {
+        observer.observe(element);
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                window.scrollTo({
+                    top: target.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Form submission
+    function handleSubmit(event) {
+        event.preventDefault();
+        alert('お問い合わせありがとうございます。\n24時間以内にご連絡させていただきます。');
+        event.target.reset();
+    }
+
+    // FAQ toggle
+    function toggleFaq(element) {
+        const item = element.parentElement;
+        const allItems = document.querySelectorAll('.faq-item');
+        
+        allItems.forEach(i => {
+            if (i !== item) {
+                i.classList.remove('active');
+            }
+        });
+        
+        item.classList.toggle('active');
+    }
+
+    // Chat functionality
+    function toggleChat() {
+        const chatWindow = document.getElementById('chatWindow');
+        chatWindow.classList.toggle('active');
+    }
+
+    function sendMessage() {
+        const input = document.getElementById('chatInput');
+        const message = input.value.trim();
+        
+        if (message) {
+            addChatMessage(message, 'user');
+            input.value = '';
+            
+            setTimeout(() => {
+                addChatMessage('ご質問ありがとうございます。国語学習や受験についてのご相談は、無料体験授業でじっくりお話しできればと思います。お問い合わせフォームからお申し込みください。', 'bot');
+            }, 1000);
+        }
+    }
+
+    function handleChatKeypress(event) {
+        if (event.key === 'Enter') {
+            sendMessage();
+        }
+    }
+
+    function addChatMessage(text, sender) {
+        const messagesContainer = document.getElementById('chatMessages');
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `chat-message ${sender}`;
+        
+        const avatar = sender === 'bot' ? '👩‍🏫' : '👤';
+        messageDiv.innerHTML = `
+            <div class="chat-avatar">${avatar}</div>
+            <div class="chat-bubble">${text}</div>
+        `;
+        
+        messagesContainer.appendChild(messageDiv);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    // Calendar functionality
+    let currentDate = new Date(2026, 1, 1); // February 2026
+    let selectedDate = null;
+
+    function generateCalendar() {
+        const calendar = document.getElementById('calendar');
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+        
+        document.getElementById('currentMonth').textContent = `${year}年${month + 1}月`;
+        
+        calendar.innerHTML = '';
+        
+        // Day headers
+        const days = ['日', '月', '火', '水', '木', '金', '土'];
+        days.forEach(day => {
+            const dayHeader = document.createElement('div');
+            dayHeader.className = 'calendar-day-header';
+            dayHeader.textContent = day;
+            calendar.appendChild(dayHeader);
+        });
+        
+        // Get first day of month
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        
+        // Empty cells before first day
+        for (let i = 0; i < firstDay; i++) {
+            const emptyCell = document.createElement('div');
+            emptyCell.className = 'calendar-day disabled';
+            calendar.appendChild(emptyCell);
+        }
+        
+        // Days of month
+        const today = new Date();
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dayCell = document.createElement('div');
+            const cellDate = new Date(year, month, day);
+            
+            dayCell.className = 'calendar-day';
+            dayCell.textContent = day;
+            
+            // Mark past dates as disabled
+            if (cellDate < today) {
+                dayCell.classList.add('disabled');
+            } else {
+                // Random availability (for demo)
+                if (Math.random() > 0.3) {
+                    dayCell.classList.add('available');
+                }
+                dayCell.onclick = function() {
+                    selectDate(this, day);
+                };
+            }
+            
+            calendar.appendChild(dayCell);
+        }
+    }
+
+    function selectDate(element, day) {
+        if (element.classList.contains('disabled')) return;
+        
+        document.querySelectorAll('.calendar-day').forEach(d => {
+            d.classList.remove('selected');
+        });
+        
+        element.classList.add('selected');
+        selectedDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
+        
+        document.getElementById('timeSlots').style.display = 'block';
+    }
+
+    function selectTime(element) {
+        document.querySelectorAll('.time-slot').forEach(slot => {
+            slot.classList.remove('selected');
+        });
+        element.classList.add('selected');
+    }
+
+    function confirmBooking() {
+        const selectedTime = document.querySelector('.time-slot.selected');
+        if (!selectedDate || !selectedTime) {
+            alert('日時を選択してください。');
+            return;
+        }
+        
+        const dateStr = `${selectedDate.getFullYear()}年${selectedDate.getMonth() + 1}月${selectedDate.getDate()}日`;
+        const timeStr = selectedTime.textContent;
+        
+        alert(`予約を承りました！\n\n日時: ${dateStr} ${timeStr}\n\n確認メールを送信いたしますので、ご確認ください。`);
+    }
+
+    function previousMonth() {
+        currentDate.setMonth(currentDate.getMonth() - 1);
+        generateCalendar();
+    }
+
+    function nextMonth() {
+        currentDate.setMonth(currentDate.getMonth() + 1);
+        generateCalendar();
+    }
+
+    // Initialize calendar on load
+    window.addEventListener('load', function() {
+        generateCalendar();
+    });
+</script>
+```
+
+</body>
+</html>
+
+
+
+
+
+
+
+
